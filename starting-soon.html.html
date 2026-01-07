@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Starting Soon Overlay</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    background: transparent;
+}
+
+.overlay {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+}
+
+/* IMMAGINE ORIGINALE (NON MODIFICATA) */
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* GLOW FUTURISTICO */
+.glow {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 50px rgba(0,180,255,0.25);
+    animation: pulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0% { box-shadow: inset 0 0 40px rgba(0,180,255,0.2); }
+    50% { box-shadow: inset 0 0 80px rgba(0,180,255,0.45); }
+    100% { box-shadow: inset 0 0 40px rgba(0,180,255,0.2); }
+}
+
+/* SCANLINES */
+.scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+    animation: scan 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    from { background-position: 0 0; }
+    to { background-position: 0 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <img src="starting-soon.png" class="background" alt="Starting Soon">
+    <div class="glow"></div>
+    <div class="scanlines"></div>
+</div>
+
+<script>
+// Micro-animazione colore (molto leggera)
+let hue = 0;
+setInterval(() => {
+    hue = (hue + 1) % 360;
+    document.querySelector('.glow').style.filter =
+        `hue-rotate(${hue}deg)`;
+}, 120);
+</script>
+
+</body>
+</html>
